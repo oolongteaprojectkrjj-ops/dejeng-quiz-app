@@ -63,8 +63,8 @@ function lockEventPrediction_(params) {
   const sessionId = validSessionId_(params.sessionId);
   const employee = String(params.employee || '').trim();
   if (!employee) throw new Error('직원명을 선택해 주세요.');
-  const seconds = boundedInt_(params.seconds, 0, 59, '예측 초');
-  const centiseconds = boundedInt_(params.centiseconds, 0, 99, '예측 1/100초');
+  const seconds = boundedInt_(params.seconds, 0, 59, '예측 초') + (params.minutes !== undefined ? 60 * boundedInt_(params.minutes, 0, 99, '예측 분') : 0);
+  const centiseconds = params.minutes !== undefined ? 0 : boundedInt_(params.centiseconds, 0, 99, '예측 1/100초');
   const sheet = sessionSheet_();
   const existing = findSessionRow_(sheet, sessionId);
   if (existing) return { ok: true, sessionId: sessionId, reused: true };
@@ -89,8 +89,8 @@ function submitEventWithGoogle_(params) {
   const sessionId = validSessionId_(params.sessionId);
   const employee = String(params.employee || '').trim();
   if (!employee) throw new Error('직원명을 선택해 주세요.');
-  const seconds = boundedInt_(params.seconds, 0, 59, '예측 초');
-  const centiseconds = boundedInt_(params.centiseconds, 0, 99, '예측 1/100초');
+  const seconds = boundedInt_(params.seconds, 0, 59, '예측 초') + (params.minutes !== undefined ? 60 * boundedInt_(params.minutes, 0, 99, '예측 분') : 0);
+  const centiseconds = params.minutes !== undefined ? 0 : boundedInt_(params.centiseconds, 0, 99, '예측 1/100초');
   const identity = verifyGoogleCredential_(params.credential);
   const sheet = sessionSheet_();
   if (!findSessionRow_(sheet, sessionId)) sheet.appendRow([sessionId, 'event', new Date(), new Date(), '', seconds, centiseconds, 'locked', employee, '']);

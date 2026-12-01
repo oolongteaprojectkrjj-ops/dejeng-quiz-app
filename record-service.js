@@ -73,6 +73,6 @@
     startChallenge: (sessionId) => request('challenge_start', { sessionId }),
     finishChallenge: (sessionId, correctBlanks, wrongBlanks) => request('challenge_finish', { sessionId, correctBlanks, wrongBlanks }),
     submitChallenge: (sessionId, employee) => submitAuthenticated('challenge_submit', { sessionId, employee }),
-    submitPrediction: (sessionId, employee, seconds, centiseconds) => submitAuthenticated('event_submit', { sessionId, employee, seconds, centiseconds })
+    submitPrediction: (sessionId, employee, minutes, seconds) => submitAuthenticated('event_submit', { sessionId, employee, minutes, seconds })
   };
 })();

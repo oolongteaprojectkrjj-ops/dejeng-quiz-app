@@ -116,7 +116,7 @@
           <header class="challenge-event__header">
             <p>EVENT</p>
             <h2 id="challengeEventTitle">7등의 시간을 맞춰라!!!</h2>
-            <span>7등 기록의 초와 1/100초를 맞혀 보세요</span>
+            <span>7등 기록의 분과 초를 맞혀 보세요</span>
           </header>
           <p id="challengePredictionSaved" class="challenge-event__saved" aria-live="polite"></p>
           <button id="btnOpenPredictionModal" class="challenge-event__apply" type="button">응모하기</button>
@@ -258,11 +258,11 @@
       <h2 id="challengePredictionModalTitle">7등의 시간을 맞춰라!!!</h2>
       <form id="challengePredictionForm" class="challenge-event__form">
         <fieldset>
-          <legend>예측 초</legend>
+          <legend>예측 시간</legend>
           <div class="challenge-event__time-picker" aria-label="예측 시간 입력">
+            <label><input id="challengePredictionMinutes" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" aria-label="분" placeholder="00" autocomplete="off"><span>분</span></label>
+            <b>:</b>
             <label><input id="challengePredictionSeconds" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" aria-label="초" placeholder="00" autocomplete="off"><span>초</span></label>
-            <b>.</b>
-            <label><input id="challengePredictionCentiseconds" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" aria-label="1/100초" placeholder="00" autocomplete="off"><span>1/100초</span></label>
           </div>
         </fieldset>
         <label class="challenge-event__employee">본인 이름
@@ -286,8 +286,8 @@
   </div>
 
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="record-service.js?v=1792741100"></script>
-  <script src="challenge-event.js?v=1792741200"></script>
+  <script src="record-service.js?v=1796103600"></script>
+  <script src="challenge-event.js?v=1796103600"></script>
   <script src="app.js?v=1792741300"></script>
 </body>
 </html>

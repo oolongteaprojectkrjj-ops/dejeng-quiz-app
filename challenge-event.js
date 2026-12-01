@@ -4,9 +4,9 @@
   const PROFILE_KEY = 'dejeng-challenge-event-profile';
 
   function predictionValue() {
+    const minutes = document.getElementById('challengePredictionMinutes').value.padStart(2, '0');
     const seconds = document.getElementById('challengePredictionSeconds').value.padStart(2, '0');
-    const centiseconds = document.getElementById('challengePredictionCentiseconds').value.padStart(2, '0');
-    return `${seconds}.${centiseconds}`;
+    return `${minutes}:${seconds}`;
   }
 
   function normalizeTimeInput(input, maximum) {
@@ -67,7 +67,7 @@
 
     if (savedNotice) {
       savedNotice.textContent = savedPrediction
-        ? `${savedPrediction}초 예측이 저장되어 있습니다. 다시 응모하면 예측을 수정할 수 있습니다.`
+        ? `${savedPrediction.includes(':') ? savedPrediction + ' (분:초)' : savedPrediction + '초 (이전 응모)'} 예측이 저장되어 있습니다. 다시 응모하면 예측을 수정할 수 있습니다.`
         : '';
     }
     if (!name || !quizRecord || !prediction || !hint) {
@@ -77,7 +77,7 @@
 
     name.textContent = employee ? `${employee}의 기록` : '내 기록';
     quizRecord.textContent = best ? formatDuration(Number(best.elapsedSeconds)) : '아직 기록 없음';
-    prediction.textContent = savedPrediction ? `${savedPrediction}초` : '아직 제출 전';
+    prediction.textContent = savedPrediction ? `${savedPrediction.includes(':') ? savedPrediction + ' (분:초)' : savedPrediction + '초 (이전 응모)'}` : '아직 제출 전';
     hint.textContent = employee
       ? '이 휴대폰에 저장된 개인 기록입니다.'
       : '도전 기록 또는 예측을 제출하면 이 휴대폰에 자동 저장됩니다.';
@@ -121,9 +121,9 @@
         employeeSelect.append(option);
       });
       const secondsInput = document.getElementById('challengePredictionSeconds');
-      const centisecondsInput = document.getElementById('challengePredictionCentiseconds');
+      const minutesInput = document.getElementById('challengePredictionMinutes');
       employeeSelect.value = getProfileEmployee();
-      [[secondsInput, 59], [centisecondsInput, 99]]
+      [[minutesInput, 99], [secondsInput, 59]]
         .forEach(([input, maximum]) => {
           input.addEventListener('input', () => { input.value = input.value.replace(/\D/g, '').slice(0, 2); });
           input.addEventListener('blur', () => normalizeTimeInput(input, maximum));
@@ -133,7 +133,7 @@
         event.preventDefault();
         if (!employeeSelect.value) return;
         normalizeTimeInput(secondsInput, 59);
-        normalizeTimeInput(centisecondsInput, 99);
+        normalizeTimeInput(minutesInput, 99);
         const submitButton = form.querySelector('button[type="submit"]');
         const value = predictionValue();
         try {
@@ -143,7 +143,7 @@
             submitButton.textContent = '제출 중…';
           }
           const sessionId = window.QuizRecordService.createSessionId();
-          await window.QuizRecordService.submitPrediction(sessionId, employeeSelect.value, secondsInput.value, centisecondsInput.value);
+          await window.QuizRecordService.submitPrediction(sessionId, employeeSelect.value, minutesInput.value, secondsInput.value);
           savePreviewPrediction(employeeSelect.value, value);
           rememberEmployee(employeeSelect.value);
           modal?.classList.add('hidden');
