@@ -70,6 +70,8 @@
   }
   window.QuizRecordService = {
     isConfigured, createSessionId,
+    personalRecords: (employee) => submitAuthenticated('personal_records', { employee }),
+    recordPrecision: (sessionId) => request('record_precision', { sessionId }),
     reserveEntry: (sessionId, kind) => request('event_admit', { sessionId, kind }),
     startChallenge: (sessionId) => request('challenge_start', { sessionId }),
     finishChallenge: (sessionId, correctBlanks, wrongBlanks) => request('challenge_finish', { sessionId, correctBlanks, wrongBlanks }),

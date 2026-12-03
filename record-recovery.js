@@ -14,11 +14,16 @@
       const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), b => b.toString(16).padStart(2, '0')).join('');
       if (!APPROVED_DIGESTS.has(hash)) throw new Error('유효하지 않은 기록 복원 링크입니다.');
       const record = JSON.parse(new TextDecoder().decode(bytes));
-      const duration = String(Math.floor(record.elapsedSeconds / 60)).padStart(2, '0') + ':' + String(record.elapsedSeconds % 60).padStart(2, '0');
+      const precise = await window.QuizRecordService.recordPrecision(record.sessionId);
+      record.elapsedSeconds = precise.elapsedSeconds;
+      record.precision = 3;
+      const duration = window.QuizTime.format(record.elapsedSeconds);
       if (!window.confirm(record.employee + ' 님의 ' + duration + ' 기록을 이 기기에 표시할까요?')) return;
       const records = JSON.parse(localStorage.getItem(KEY) || '[]');
       if (!Array.isArray(records)) throw new Error('기기에 저장된 기록을 확인할 수 없습니다.');
-      if (!records.some(item => item.sessionId === record.sessionId)) records.push({ ...record, source: 'admin-recovery' });
+      const existing = records.findIndex(item => item.sessionId === record.sessionId);
+      if (existing >= 0) records[existing] = { ...record, source: 'admin-recovery' };
+      else records.push({ ...record, source: 'admin-recovery' });
       localStorage.setItem(KEY, JSON.stringify(records));
       window.ChallengeEvent.rememberEmployee(record.employee);
       history.replaceState(null, '', location.pathname + location.search);

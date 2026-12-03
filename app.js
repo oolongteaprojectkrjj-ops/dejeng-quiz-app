@@ -1911,9 +1911,7 @@ const state = {
 };
 
 function formatDuration(milliseconds) {
-  const seconds = Math.max(0, Math.floor(milliseconds / 1000));
-  const minutes = Math.floor(seconds / 60);
-  return `${String(minutes).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+  return window.QuizTime.format(Number(milliseconds) / 1000);
 }
 
 function updateChallengeTimer() {
@@ -2068,7 +2066,7 @@ function finishChallenge() {
   const finishedAt = Date.now();
   const elapsed = finishedAt - challenge.startedAt;
   challenge.finishedAt = finishedAt;
-  challenge.elapsedSeconds = Math.max(1, Math.floor(elapsed / 1000));
+  challenge.elapsedSeconds = Math.max(0.001, elapsed / 1000);
   stopChallengeTimer();
   updateChallengeTimer();
   const eligible = challenge.wrongBlanks <= 2;
@@ -2162,6 +2160,8 @@ function saveLocalChallengeRecord(challenge, employee) {
       correctBlanks: challenge.correctBlanks,
       wrongBlanks: challenge.wrongBlanks,
       elapsedSeconds: challenge.elapsedSeconds,
+      sessionId: challenge.recordSessionId,
+      precision: 3,
       month: getCurrentMonthKey(),
       createdAt: new Date().toISOString()
     });

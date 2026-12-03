@@ -36,8 +36,12 @@
   }
 
   function formatDuration(seconds) {
-    const minutes = Math.floor(seconds / 60);
-    return `${String(minutes).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+    return window.QuizTime.format(seconds);
+  }
+
+  function formatRecord(record) {
+    const text = formatDuration(Number(record.elapsedSeconds));
+    return record.precision || !Number.isInteger(Number(record.elapsedSeconds)) ? text : text.split('.')[0];
   }
 
   function renderPersonalBest(employee) {
@@ -47,7 +51,7 @@
     const best = records
       .filter((record) => record.employee === employee && Number.isFinite(Number(record.elapsedSeconds)))
       .sort((left, right) => Number(left.elapsedSeconds) - Number(right.elapsedSeconds))[0];
-    centerSlot.textContent = best ? formatDuration(Number(best.elapsedSeconds)) : '???';
+    centerSlot.textContent = best ? formatRecord(best) : '???';
     centerSlot.classList.toggle('has-record', Boolean(best));
   }
 
@@ -76,7 +80,7 @@
     }
 
     name.textContent = employee ? `${employee}의 기록` : '내 기록';
-    quizRecord.textContent = best ? formatDuration(Number(best.elapsedSeconds)) : '아직 기록 없음';
+    quizRecord.textContent = best ? formatRecord(best) : '아직 기록 없음';
     prediction.textContent = savedPrediction ? `${savedPrediction.includes(':') ? savedPrediction + ' (분:초)' : savedPrediction + '초 (이전 응모)'}` : '아직 제출 전';
     hint.textContent = employee
       ? '이 휴대폰에 저장된 개인 기록입니다.'
