@@ -1870,7 +1870,7 @@ const CHALLENGE_RANKING_CSV_URL = 'https://docs.google.com/spreadsheets/d/1kIlcP
 const CHALLENGE_LOCAL_RANKINGS_KEY = 'dejeng-challenge-rankings';
 // The public board remains private while the prize event is underway.
 const EVENT_RANKING_VISIBLE_AT = new Date('2026-12-01T00:00:00+09:00');
-const EMPLOYEES = ['김사규', '김유리안', '이소정', '송연주', '양지윤', '황재성', '김혜인', '장재혁', '정성은', '창징', '서주형', '김상아', '이예진', '이아름', '여은', '고성재', '박재성', '김수빈', '채지훈', '엄수연', '권은림', '임믿음', '박주아', '호채억', '문현규', '염하늘', '이충호', '박혜인', '진관운', '이지호', '최선아', '신승용', '박지혜', '고나영', '김진영', '황현민', '조유진'];
+const EMPLOYEES = ["고나영", "고성재", "곽재원", "권은림", "김사규", "김상아", "김수빈", "김용민", "김유리안", "김진영", "김혜인", "문현규", "박세희", "박재성", "박주아", "박지혜", "박혜인", "서주형", "송연주", "신승용", "양지윤", "엄수연", "여은", "염하늘", "이소정", "이아름", "이예진", "이지호", "이충호", "임믿음", "장가가", "장재혁", "장전호", "정성은", "조유진", "진관운", "창징", "채지훈", "최선아", "최영현", "호채억", "홍정정", "황재성", "황현민"];
 let challengeTimerId = null;
 let challengeCountdownId = null;
 let latestChallengeRankingRecords = [];
