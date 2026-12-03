@@ -112,7 +112,11 @@
           <p>COMING SOON</p>
         </section>
         <section id="challengeEvent" class="challenge-event hidden" aria-labelledby="challengeEventTitle">
-          <section class="challenge-event__card" aria-labelledby="challengeEventTitle">
+          <section id="eventClosedNotice" class="challenge-event__card hidden" aria-live="polite">
+            <header class="challenge-event__header"><p>EVENT CLOSED</p><h2>이벤트가 종료되었습니다</h2><span>12월 3일 23:59 참여 마감</span></header>
+            <p class="challenge-event__saved">참여해 주셔서 감사합니다.<br>마감 전에 시작한 응모와 도전은 제출을 마칠 수 있습니다.</p>
+          </section>
+          <section id="eventPredictionCard" class="challenge-event__card" aria-labelledby="challengeEventTitle">
           <header class="challenge-event__header">
             <p>EVENT</p>
             <h2 id="challengeEventTitle">7등의 시간을 맞춰라!!!</h2>
@@ -286,8 +290,9 @@
   </div>
 
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="record-service.js?v=1796103600"></script>
-  <script src="challenge-event.js?v=1796103600"></script>
-  <script src="app.js?v=1792741300"></script>
+  <script src="event-deadline.js?v=20261203-close"></script>
+  <script src="record-service.js?v=20261203-close"></script>
+  <script src="challenge-event.js?v=20261203-close"></script>
+  <script src="app.js?v=20261203-close"></script>
 </body>
 </html>

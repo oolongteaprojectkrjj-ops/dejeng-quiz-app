@@ -114,6 +114,8 @@
       const modal = document.getElementById('challengePredictionModal');
       const openButton = document.getElementById('btnOpenPredictionModal');
       const closeButton = document.getElementById('btnClosePredictionModal');
+      let admittedSessionId = '';
+      let admissionPending = false;
       employees.forEach((employee) => {
         const option = document.createElement('option');
         option.value = employee;
@@ -142,7 +144,8 @@
             submitButton.disabled = true;
             submitButton.textContent = '제출 중…';
           }
-          const sessionId = window.QuizRecordService.createSessionId();
+          if (!admittedSessionId) throw new Error('응모하기를 눌러 다시 시작해 주세요.');
+          const sessionId = admittedSessionId;
           await window.QuizRecordService.submitPrediction(sessionId, employeeSelect.value, minutesInput.value, secondsInput.value);
           savePreviewPrediction(employeeSelect.value, value);
           rememberEmployee(employeeSelect.value);
@@ -157,7 +160,15 @@
           }
         }
       });
-      openButton?.addEventListener('click', () => modal?.classList.remove('hidden'));
+      openButton?.addEventListener('click', async () => {
+        if (admissionPending) return;
+        admissionPending = true; openButton.disabled = true;
+        try {
+          admittedSessionId = await window.EventDeadline.admit('event');
+          modal?.classList.remove('hidden');
+        } catch (error) { window.alert(error.message); }
+        finally { admissionPending = false; openButton.disabled = false; }
+      });
       closeButton?.addEventListener('click', () => modal?.classList.add('hidden'));
       modal?.addEventListener('click', (event) => {
         if (event.target === modal) modal.classList.add('hidden');

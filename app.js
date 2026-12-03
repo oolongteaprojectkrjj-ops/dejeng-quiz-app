@@ -1936,8 +1936,14 @@ function cancelChallengeCountdown() {
   document.getElementById('challengeCountdown')?.classList.add('hidden');
 }
 
-function beginChallengeCountdown() {
-  if (challengeCountdownId || state.challenge) return;
+let admissionPending = false;
+async function beginChallengeCountdown() {
+  if (challengeCountdownId || state.challenge || admissionPending) return;
+  admissionPending = true;
+  let admittedSessionId;
+  try { admittedSessionId = await window.EventDeadline.admit('challenge'); }
+  catch (error) { window.alert(error.message); return; }
+  finally { admissionPending = false; }
   let count = 3;
   const overlay = document.getElementById('challengeCountdown');
   const number = document.getElementById('challengeCountdownNumber');
@@ -1952,7 +1958,7 @@ function beginChallengeCountdown() {
       return;
     }
     cancelChallengeCountdown();
-    startChallenge();
+    startChallenge(admittedSessionId);
   }, 1000);
 }
 
@@ -2006,7 +2012,7 @@ function renderChallengeAllowance() {
   if (text) text.textContent = `${remaining} / 2`;
 }
 
-function startChallenge() {
+function startChallenge(admittedSessionId) {
   // Challenge mode always uses the full store probability distribution,
   // regardless of the filters used during the preceding practice session.
   state.selectedCategory = 'all';
@@ -2030,7 +2036,7 @@ function startChallenge() {
   document.getElementById('quizProblemStage')?.classList.remove('hidden');
   document.getElementById('shortenPromptContainer')?.classList.remove('hidden');
   document.getElementById('quizDock')?.classList.remove('hidden');
-  const recordSessionId = window.QuizRecordService?.createSessionId?.() || '';
+  const recordSessionId = admittedSessionId || '';
   state.challenge = {
     employee: '',
     startedAt: Date.now(),
