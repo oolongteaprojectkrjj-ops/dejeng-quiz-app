@@ -13,3 +13,5 @@
 .results-foot{font-size:9px;line-height:1.6;text-align:center;color:#748397;margin:12px 0 0}
 @media(max-height:760px){.results-heading{margin:5px 0 11px}.result-row{height:28px}.result-label{height:21px}.result-panel{padding-top:10px;padding-bottom:10px}}
 @media(max-width:360px){.results-columns{gap:7px;grid-template-columns:minmax(0,.52fr) minmax(0,1fr)}.result-panel{padding-left:7px;padding-right:7px}.result-row{padding:0 2px;grid-template-columns:16px minmax(0,1fr) 57px}.result-row strong,.result-row>span:last-child{font-size:10px}.result-panel h3{font-size:13px}}
+.result-prediction>h3{word-break:keep-all}.result-reason{word-break:keep-all}
+@media(max-height:760px){.result-row:not(.result-label){height:clamp(22px,calc((100dvh - 242px)/17),28px)}}
