@@ -8,8 +8,10 @@
     document.getElementById('eventClosedNotice')?.classList.toggle('hidden', !closed);
     document.getElementById('eventPredictionCard')?.classList.toggle('hidden', closed);
     document.getElementById('btnStartChallengeFromEvent')?.classList.toggle('hidden', closed);
+    document.querySelector('.challenge-event__card--quiz')?.classList.toggle('hidden', closed);
+    if (closed) window.EventResults?.refresh();
     const tab = document.getElementById('btnEventMode');
-    if (tab) tab.textContent = closed ? '이벤트 종료' : '이벤트';
+    if (tab) tab.textContent = '이벤트';
   }
   async function admit(kind) {
     if (isClosed()) { refresh(); throw new Error('이벤트가 종료되어 새로 참여할 수 없습니다.'); }
