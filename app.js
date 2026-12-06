@@ -2133,7 +2133,9 @@ async function submitChallengeRecord() {
 
   try {
     if (button) { button.disabled = true; button.textContent = '제출 중…'; }
-    await window.QuizRecordService.submitChallenge(challenge.recordSessionId, employeeSelect.value);
+    const savedRecord = await window.QuizRecordService.submitChallenge(challenge.recordSessionId, employeeSelect.value);
+    if (Number.isFinite(savedRecord.elapsedSeconds)) challenge.elapsedSeconds = savedRecord.elapsedSeconds;
+    window.EventResults?.acceptSubmitted(savedRecord);
     challenge.submitted = true;
     if (button) button.textContent = '기록 완료';
     if (message) message.textContent = 'Google 계정 인증을 확인하고 공식 기록을 저장했습니다.';
@@ -2327,11 +2329,8 @@ function showRankingComingSoon() {
 }
 
 function showChallengeRanking() {
-  if (new Date() < EVENT_RANKING_VISIBLE_AT) {
-    showChallengeEvent();
-    return;
-  }
-  showRankingComingSoon();
+  showChallengeEvent();
+  window.EventResults?.refresh(true);
 }
 
 function showChallengeEvent() {
