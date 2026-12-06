@@ -4,5 +4,5 @@
 .ranking-caption{color:#94a3b8;font-size:12px;margin:0 0 12px}
 #eventClosedNotice summary{display:flex;align-items:center;justify-content:center;box-sizing:border-box;cursor:pointer;list-style:none}
 #eventClosedNotice summary::-webkit-details-marker{display:none}
-#eventClosedNotice details[open]>summary{margin-bottom:10px}
+#eventClosedNotice details[open]>summary{display:none}
 #eventClosedNotice summary:focus-visible{outline:2px solid #fcd34d;outline-offset:3px}
