@@ -1,17 +1,8 @@
-/* Compact two-column results, scoped to the closed event. */
 #btnRankingMode{display:none!important}
-#challengeEvent:has(#eventClosedNotice:not(.hidden)){padding:0 12px 12px;max-width:560px;margin:0 auto;width:100%}
-#eventClosedNotice{background:none;border:0;padding:0;color:#dce2ea;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
-.results-heading{text-align:center;margin:9px 0 18px}.results-heading small{font-size:9px;color:#8293a8;letter-spacing:3px;font-weight:700}.results-heading h2{font-size:25px;line-height:1.2;margin:7px 0 0;font-weight:700}
-.results-columns{display:grid;grid-template-columns:minmax(0,.56fr) minmax(0,1fr);gap:10px;align-items:start}
-.result-panel{background:#18222f;border:1px solid #2d3949;border-radius:12px;padding:12px 9px;min-width:0}.result-panel h3{font-size:14px;line-height:1.5;margin:0 0 15px;letter-spacing:-.4px;font-weight:650}
-.result-actual{text-align:left;border-bottom:1px solid #303b49;padding:0 0 16px;margin-bottom:14px}.result-actual>*{display:block}.result-actual strong{font-size:19px;letter-spacing:-.5px;margin:7px 0 4px;font-weight:650;font-variant-numeric:tabular-nums}.result-actual span{font-size:11px;font-weight:500;color:#aab6c6}.result-actual small,.result-entry small{font-size:9px;color:#8595a9;line-height:1.5}
-.result-compare{display:block}.result-entry{border-bottom:1px solid #303b49;padding:0 0 14px;margin-bottom:14px;text-align:left}.result-entry h3{font-size:13px;font-weight:600;margin:8px 0 5px}.result-entry strong{font-size:17px;font-weight:600;letter-spacing:-.3px;font-variant-numeric:tabular-nums}.result-entry p{font-size:10px;color:#8f9eb1;margin:6px 0 0}.result-entry>span{display:block;font-size:10px;margin-top:8px}
-.result-entry.winner{background:#292c28;border:1px solid #68634c;border-radius:9px;padding:10px 8px;margin-left:-3px;margin-right:-3px;color:#d7c89d}.result-entry.winner h3{font-size:14px;font-weight:700;color:#e1d2a7}.result-entry.winner strong{color:#e1d2a7}.result-entry.winner small{color:#9c9c8e}.result-entry.winner p{color:#aea78f}.result-entry.winner>span{color:#c8b785;font-weight:600}
-.result-reason{font-size:10px;line-height:1.7;text-align:left;color:#c8b785;margin:0}
-.result-ranking h3{margin:0 0 10px 3px}.result-row{display:grid;grid-template-columns:18px minmax(0,1fr) 61px;align-items:center;gap:2px;height:32px;border-bottom:1px solid #273341;padding:0 4px;font-size:11px;white-space:nowrap}.result-row>span:first-child{font-size:10px;color:#798b9f}.result-row strong{font-size:11px;font-weight:500;letter-spacing:-.3px}.result-row>span:last-child{text-align:right;font-size:11px;font-weight:500;color:#c0ccda;font-variant-numeric:tabular-nums;letter-spacing:-.2px}.result-row.winner{background:#30332e;border-bottom-color:#3b403d;color:#d7c89d}.result-row.winner>span{color:#d7c89d}.result-row:last-child{border-bottom:0}.result-label{height:23px;border:0}.result-label>span{font-size:9px!important;font-weight:400;color:#788a9f!important}
-.results-foot{font-size:9px;line-height:1.6;text-align:center;color:#748397;margin:12px 0 0}
-@media(max-height:760px){.results-heading{margin:5px 0 11px}.result-row{height:28px}.result-label{height:21px}.result-panel{padding-top:10px;padding-bottom:10px}}
-@media(max-width:360px){.results-columns{gap:7px;grid-template-columns:minmax(0,.52fr) minmax(0,1fr)}.result-panel{padding-left:7px;padding-right:7px}.result-row{padding:0 2px;grid-template-columns:16px minmax(0,1fr) 57px}.result-row strong,.result-row>span:last-child{font-size:10px}.result-panel h3{font-size:13px}}
-.result-prediction>h3{word-break:keep-all}.result-reason{word-break:keep-all}
-@media(max-height:760px){.result-row:not(.result-label){height:clamp(22px,calc((100dvh - 242px)/17),28px)}}
+#challengeEvent:has(#eventClosedNotice:not(.hidden)){padding:0 14px 24px;max-width:468px;margin:0 auto;width:100%}
+#eventClosedNotice{background:none;border:0;padding:0}
+.ranking-caption{color:#94a3b8;font-size:12px;margin:0 0 12px}
+#eventClosedNotice summary{display:flex;align-items:center;justify-content:center;box-sizing:border-box;cursor:pointer;list-style:none}
+#eventClosedNotice summary::-webkit-details-marker{display:none}
+#eventClosedNotice details[open]>summary{margin-bottom:10px}
+#eventClosedNotice summary:focus-visible{outline:2px solid #fcd34d;outline-offset:3px}
