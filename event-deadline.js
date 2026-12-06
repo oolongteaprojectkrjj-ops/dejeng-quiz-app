@@ -14,6 +14,7 @@
     if (tab) tab.textContent = '랭킹보드';
   }
   async function admit(kind) {
+    if (kind === 'challenge') return window.QuizRecordService.createSessionId();
     if (isClosed()) { refresh(); throw new Error('이벤트가 종료되어 새로 참여할 수 없습니다.'); }
     const sessionId = window.QuizRecordService.createSessionId();
     await window.QuizRecordService.reserveEntry(sessionId, kind);
